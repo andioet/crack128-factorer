@@ -142,10 +142,10 @@ def solve(data):
 
 
 def main():
-    in_dir = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    in_dir = os.getenv("MAKEFUN_INPUT_DIR", "/input")
+    out_dir = os.getenv("MAKEFUN_OUTPUT_DIR", "/output")
     try:
-        names = [name for name in os.listdir(in_dir) if name.endswith(".in")]
+        names = [n for n in os.listdir(in_dir) if n.endswith(".in")]
     except OSError:
         names = []
     if not names:
